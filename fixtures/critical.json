@@ -1,0 +1,8 @@
+{
+  "generated_at": "2026-07-19T10:00:00Z",
+  "status": { "level": "critical", "label": "Critical", "notices": ["R2 offsite backup failed"] },
+  "pi": { "temperature_c": 74, "ram_used_gb": 1.8, "ram_total_gb": 7.6, "disk_used_gb": 20, "disk_total_gb": 29, "uptime_days": 3.5 },
+  "internet": { "download_mbps": 556, "upload_mbps": 22, "tested_at": "2026-07-19T09:00:00Z" },
+  "jobs": { "ok_30d": 42, "errors_30d": 1, "recent_critical_failures": ["R2 offsite backup"] },
+  "voice": { "status": "online", "success_rate_30d": 97 }
+}

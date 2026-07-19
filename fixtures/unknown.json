@@ -1,0 +1,8 @@
+{
+  "generated_at": "2026-07-19T10:00:00Z",
+  "status": { "level": "unknown", "label": "Unknown", "notices": ["Voice health check is stale or unavailable"] },
+  "pi": { "temperature_c": 71.5, "ram_used_gb": 1.6, "ram_total_gb": 7.6, "disk_used_gb": 20, "disk_total_gb": 29, "uptime_days": 3.5 },
+  "internet": { "download_mbps": 556, "upload_mbps": 22, "tested_at": "2026-07-19T09:00:00Z" },
+  "jobs": { "ok_30d": 41, "errors_30d": 2, "recent_critical_failures": ["R2 offsite backup"] },
+  "voice": { "status": "online", "success_rate_30d": 97 }
+}

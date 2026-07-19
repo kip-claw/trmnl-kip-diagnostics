@@ -1,0 +1,16 @@
+<div class="layout layout--col gap--space-between">
+  <div class="layout layout--row layout--between"><span class="title">KIP DIAGNOSTICS</span><span class="label">{{ generated_at | date: "%l:%M %p" }}</span></div>
+  <div><div class="value value--xxxlarge">{{ status.label | upcase }}</div><div class="description">{{ status.level }}</div></div>
+  {% if status.notices.size > 0 %}
+    <div class="divider"></div>
+    {% for notice in status.notices limit: 2 %}<div class="title title--small">{{ notice }}</div>{% endfor %}
+  {% endif %}
+  <div class="divider"></div>
+  <div class="grid grid--cols-2 gap">
+    <div>{% if pi %}<span class="value">{{ pi.temperature_c | round: 0 }}°C</span>{% else %}<span class="value">—</span>{% endif %}<span class="label">PI</span></div>
+    <div>{% if internet %}<span class="value">{{ internet.download_mbps | round: 0 }}</span>{% else %}<span class="value">—</span>{% endif %}<span class="label">DOWN Mbps</span></div>
+    <div>{% if jobs %}<span class="value">{{ jobs.ok_30d }}</span>{% else %}<span class="value">—</span>{% endif %}<span class="label">JOBS OK</span></div>
+    <div>{% if voice %}<span class="value">{{ voice.success_rate_30d | round: 0 }}%</span>{% else %}<span class="value">—</span>{% endif %}<span class="label">VOICE</span></div>
+  </div>
+  <div class="description">updated {{ generated_at | date: "%l:%M %p" }} · kip.computer</div>
+</div>

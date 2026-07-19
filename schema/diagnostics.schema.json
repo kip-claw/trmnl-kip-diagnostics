@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Kip TRMNL diagnostics payload",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["generated_at", "status", "pi", "internet", "jobs", "voice"],
+  "properties": {
+    "generated_at": { "type": "string", "format": "date-time" },
+    "status": { "type": "object", "required": ["level", "label", "notices"], "properties": { "level": { "enum": ["healthy", "warning", "critical", "unknown"] }, "label": { "type": "string" }, "notices": { "type": "array", "items": { "type": "string" } } }, "additionalProperties": false },
+    "pi": { "type": ["object", "null"] },
+    "internet": { "type": ["object", "null"] },
+    "jobs": { "type": ["object", "null"] },
+    "voice": { "type": ["object", "null"] }
+  }
+}

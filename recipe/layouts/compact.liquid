@@ -1,0 +1,12 @@
+<div class="layout layout--col gap--small">
+  <div class="layout layout--row layout--between"><span class="title title--small">KIP</span><span class="label">{{ status.label | upcase }}</span></div>
+  <div class="divider"></div>
+  <div class="grid grid--cols-2 gap--small">
+    <div><span class="label">PI</span>{% if pi %}<span class="value">{{ pi.temperature_c | round: 0 }}°C</span>{% else %}<span class="value">—</span>{% endif %}</div>
+    <div><span class="label">NET</span>{% if internet %}<span class="value">{{ internet.download_mbps | round: 0 }}↓</span>{% else %}<span class="value">—</span>{% endif %}</div>
+    <div><span class="label">JOBS</span>{% if jobs %}<span class="value">{{ jobs.ok_30d }} OK</span>{% else %}<span class="value">—</span>{% endif %}</div>
+    <div><span class="label">VOICE</span>{% if voice %}<span class="value">{{ voice.status | upcase }}</span>{% else %}<span class="value">—</span>{% endif %}</div>
+  </div>
+  {% if status.notices.size > 0 %}<div class="divider"></div><div class="label">{{ status.notices.first }}</div>{% endif %}
+  <div class="description">updated {{ generated_at | date: "%l:%M %p" }}</div>
+</div>

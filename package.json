@@ -1,0 +1,14 @@
+{
+  "name": "trmnl-kip-diagnostics",
+  "version": "0.1.0",
+  "private": true,
+  "description": "TRMNL Liquid layouts and contract fixtures for a calm home diagnostics display",
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "validate:fixtures": "node scripts/validate-fixtures.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

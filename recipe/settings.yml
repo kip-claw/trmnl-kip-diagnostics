@@ -1,0 +1,9 @@
+---
+name: Kip Diagnostics
+strategy: polling
+refresh_interval: 30
+polling_url: https://kip.computer/api/trmnl.json
+polling_headers: ''
+polling_verb: GET
+no_screen_padding: 'no'
+dark_mode: 'no'
