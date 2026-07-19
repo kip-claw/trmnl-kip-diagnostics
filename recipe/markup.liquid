@@ -1,54 +1,82 @@
-<div class="title_bar">
+<div class="title_bar p-large">
   <span class="title">KIP DIAGNOSTICS</span>
   <span class="instance">{{ status.label | upcase }}</span>
 </div>
 
-<div class="layout layout--col gap--small">
+<div class="layout layout--col gap--small flex flex--col flex--between" style="margin-top: 10px;">
   <div class="grid grid--cols-3 gap--small">
-    <div class="item outline p--small">
-      <div class="flex flex--row flex--between"><span class="label 1bit:text--black">PI TEMP</span><span class="label">CPU</span></div>
-      {% if pi %}<div class="value value--medium">{{ pi.temperature_c | round: 0 }}°C</div>{% else %}<div class="value value--medium">—</div>{% endif %}
+    <div class="item outline flex flex--row flex--between" style="padding: 5px 10px;">
+      <div class="flex flex--row flex--between">
+        <span class="label 1bit:text--black">PI TEMP</span>
+        <span class="label">CPU</span>
+      </div>
+      {% if pi %}<div class="value value--medium">{{ pi.temperature_c | round: 0 }} °C</div>{% else %}<div class="value value--medium">—</div>{% endif %}
     </div>
-    <div class="item outline p--small">
-      <div class="flex flex--row flex--between"><span class="label 1bit:text--black">RAM</span><span class="label">GB</span></div>
-      {% if pi %}<div class="value value--medium">{{ pi.ram_used_gb | round: 1 }}/{{ pi.ram_total_gb | round: 1 }}</div>{% else %}<div class="value value--medium">—</div>{% endif %}
+
+    <div class="item outline flex flex--row flex--between" style="padding: 5px 10px;">
+      <div class="flex flex--row flex--between">
+        <span class="label 1bit:text--black">RAM</span>
+        <span class="label">GB</span>
+      </div>
+      {% if pi %}<div class="value value--medium">{{ pi.ram_used_gb | round: 1 }} / {{ pi.ram_total_gb | round: 1 }}</div>{% else %}<div class="value value--medium">—</div>{% endif %}
     </div>
-    <div class="item outline p--small">
-      <div class="flex flex--row flex--between"><span class="label 1bit:text--black">DISK</span><span class="label">GB</span></div>
-      {% if pi %}<div class="value value--medium">{{ pi.disk_used_gb | round: 0 }}/{{ pi.disk_total_gb | round: 0 }}</div>{% else %}<div class="value value--medium">—</div>{% endif %}
+
+    <div class="item outline flex flex--row flex--between" style="padding: 5px 10px;">
+      <div class="flex flex--row flex--between">
+        <span class="label 1bit:text--black">DISK</span>
+        <span class="label">GB</span>
+      </div>
+      {% if pi %}<div class="value value--medium">{{ pi.disk_used_gb | round: 0 }} / {{ pi.disk_total_gb | round: 0 }}</div>{% else %}<div class="value value--medium">—</div>{% endif %}
     </div>
-    <div class="item outline p--small">
-      <div class="flex flex--row flex--between"><span class="label 1bit:text--black">UPTIME</span><span class="label">DAYS</span></div>
+
+    <div class="item outline flex flex--row flex--between" style="padding: 5px 10px;">
+      <div class="flex flex--row flex--between">
+        <span class="label 1bit:text--black">UPTIME</span>
+        <span class="label">DAYS</span>
+      </div>
       {% if pi %}<div class="value value--medium">{{ pi.uptime_days | round: 1 }}</div>{% else %}<div class="value value--medium">—</div>{% endif %}
     </div>
-    <div class="item outline p--small">
-      <div class="flex flex--row flex--between"><span class="label 1bit:text--black">DOWNLOAD</span><span class="label">MBPS</span></div>
+
+    <div class="item outline flex flex--row flex--between" style="padding: 5px 10px;">
+      <div class="flex flex--row flex--between">
+        <span class="label 1bit:text--black">DOWNLOAD</span>
+        <span class="label">MBPS</span>
+      </div>
       {% if internet %}<div class="value value--medium">{{ internet.download_mbps | round: 0 }}</div>{% else %}<div class="value value--medium">—</div>{% endif %}
     </div>
-    <div class="item outline p--small">
-      <div class="flex flex--row flex--between"><span class="label 1bit:text--black">UPLOAD</span><span class="label">MBPS</span></div>
+
+    <div class="item outline flex flex--row flex--between" style="padding: 5px 10px;">
+      <div class="flex flex--row flex--between">
+        <span class="label 1bit:text--black">UPLOAD</span>
+        <span class="label">MBPS</span>
+      </div>
       {% if internet %}<div class="value value--medium">{{ internet.upload_mbps | round: 0 }}</div>{% else %}<div class="value value--medium">—</div>{% endif %}
     </div>
-    <div class="item outline p--small">
-      <div class="flex flex--row flex--between"><span class="label 1bit:text--black">JOBS OK</span><span class="label">30D</span></div>
+
+    <div class="item outline flex flex--row flex--between" style="padding: 5px 10px;">
+      <div class="flex flex--row flex--between">
+        <span class="label 1bit:text--black">JOBS OK</span>
+        <span class="label">30D</span>
+      </div>
       {% if jobs %}<div class="value value--medium">{{ jobs.ok_30d }}</div>{% else %}<div class="value value--medium">—</div>{% endif %}
     </div>
-    <div class="item outline p--small">
-      <div class="flex flex--row flex--between"><span class="label 1bit:text--black">JOB ERRORS</span><span class="label">30D</span></div>
+
+    <div class="item outline flex flex--row flex--between" style="padding: 5px 10px;">
+      <div class="flex flex--row flex--between">
+        <span class="label 1bit:text--black">JOB ERRORS</span>
+        <span class="label">30D</span>
+      </div>
       {% if jobs %}<div class="value value--medium">{{ jobs.errors_30d }}</div>{% else %}<div class="value value--medium">—</div>{% endif %}
     </div>
-    <div class="item outline p--small">
-      <div class="flex flex--row flex--between"><span class="label 1bit:text--black">VOICE</span><span class="label">30D</span></div>
-      {% if voice %}<div class="value value--medium">{{ voice.success_rate_30d | round: 0 }}%</div>{% else %}<div class="value value--medium">—</div>{% endif %}
+
+    <div class="item outline flex flex--row flex--between" style="padding: 5px 10px;">
+      <div class="flex flex--row flex--between">
+        <span class="label 1bit:text--black">VOICE</span>
+        <span class="label">30D</span>
+      </div>
+      {% if voice %}<div class="value value--medium">{{ voice.success_rate_30d | round: 0 }} %</div>{% else %}<div class="value value--medium">—</div>{% endif %}
     </div>
   </div>
-
-  {% if status.notices.size > 0 %}
-    <div class="divider"></div>
-    <div class="flex flex--col gap--xsmall">
-      {% for notice in status.notices limit: 2 %}<div class="label 1bit:text--black">{{ notice }}</div>{% endfor %}
-    </div>
-  {% endif %}
 
   <div class="description">Updated {{ generated_at | date: "%l:%M %p" }} · Voice {{ voice.audio_minutes_30d | round: 0 }} min / 30d</div>
 </div>
