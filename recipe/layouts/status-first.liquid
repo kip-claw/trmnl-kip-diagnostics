@@ -1,5 +1,5 @@
-<div class="layout layout--col gap--space-between">
-  <div class="layout layout--row layout--between"><span class="title">KIP DIAGNOSTICS</span><span class="label">{{ generated_at | date: "%l:%M %p" }}</span></div>
+<div class="layout layout--col gap--medium">
+  <div class="flex flex--row flex--between flex--align-center"><span class="title">KIP DIAGNOSTICS</span><span class="label">{{ generated_at | date: "%l:%M %p" }}</span></div>
   <div><div class="value value--xxxlarge">{{ status.label | upcase }}</div><div class="description">{{ status.level }}</div></div>
   {% if status.notices.size > 0 %}
     <div class="divider"></div>

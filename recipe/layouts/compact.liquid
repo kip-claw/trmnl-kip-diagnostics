@@ -1,5 +1,5 @@
 <div class="layout layout--col gap--small">
-  <div class="layout layout--row layout--between"><span class="title title--small">KIP</span><span class="label">{{ status.label | upcase }}</span></div>
+  <div class="flex flex--row flex--between flex--align-center"><span class="title title--small">KIP</span><span class="label">{{ status.label | upcase }}</span></div>
   <div class="divider"></div>
   <div class="grid grid--cols-2 gap--small">
     <div><span class="label">PI</span>{% if pi %}<span class="value">{{ pi.temperature_c | round: 0 }}°C</span>{% else %}<span class="value">—</span>{% endif %}</div>
