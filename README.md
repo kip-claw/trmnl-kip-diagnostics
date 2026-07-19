@@ -8,10 +8,11 @@ It is a **front-end companion** to a polling JSON endpoint. This repository neve
 
 1. Create a TRMNL **Polling** private plugin.
 2. Import [`recipe/settings.yml`](recipe/settings.yml), or copy its values into the plugin form.
-3. Paste [`recipe/markup.liquid`](recipe/markup.liquid) into the full-screen markup editor.
-4. Preview the four fixture states before assigning the plugin to a device.
+3. Set **Diagnostics endpoint** to your HTTPS endpoint. It must return the v1 schema; the default is intentionally non-personal demo data.
+4. Paste [`recipe/markup.liquid`](recipe/markup.liquid) into the full-screen markup editor.
+5. Preview the four fixture states before assigning the plugin to a device.
 
-The default endpoint is `https://kip.computer/api/trmnl.json`, a credential-free public summary. Fork this repository and change the polling URL if you are building a compatible endpoint of your own.
+The project includes no endpoint implementation. Fork it or connect it to a compatible endpoint of your own. The original private implementation remains in [`kip-claw`](https://github.com/kip-claw/kip-claw), but it is not the public recipe default.
 
 ## Layouts
 
@@ -31,6 +32,10 @@ npm run validate:fixtures
 ```
 
 The tests validate every fixture and ensure every Liquid layout renders the status, freshness timestamp, and guarded metric blocks.
+
+## Publishing a TRMNL Recipe
+
+Before submitting, follow the repository's [publication checklist](recipe/PUBLISHING.md). It covers the required author bio and categories, safe demo data, form-field tests, supported devices, and the TRMNL review items for polling and Liquid markup.
 
 ## Privacy and security
 

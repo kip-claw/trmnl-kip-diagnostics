@@ -2,8 +2,15 @@
 name: Kip Diagnostics
 strategy: polling
 refresh_interval: 30
-polling_url: https://kip.computer/api/trmnl.json
+polling_url: '{{ trmnl.plugin_settings.custom_fields_values.diagnostics_url }}'
 polling_headers: ''
 polling_verb: GET
 no_screen_padding: 'no'
 dark_mode: 'no'
+custom_fields:
+  - keyname: diagnostics_url
+    name: Diagnostics endpoint
+    description: Required. HTTPS URL returning a payload compatible with this repository's v1 schema. The default is safe demo data; replace it with your own endpoint.
+    field_type: text
+    default: https://raw.githubusercontent.com/kip-claw/trmnl-kip-diagnostics/main/fixtures/healthy.json
+    placeholder: https://example.com/api/trmnl.json
