@@ -1,41 +1,57 @@
-{% assign level = status.level | default: 'unknown' %}
 <div class="layout layout--col gap--medium">
-  <div class="flex flex--row flex--between flex--align-center">
-    <span class="title">KIP</span>
-    <span class="label">{{ generated_at | date: "%l:%M %p" }}</span>
-  </div>
+  <div class="grid grid--cols-2 gap--small">
+    <div class="item outline p--small">
+      <div class="label 1bit:text--black">PI</div>
+      {% if pi %}
+        <div class="value value--large">{{ pi.temperature_c | round: 0 }}°C</div>
+        <div class="description">RAM {{ pi.ram_used_gb | round: 1 }} / {{ pi.ram_total_gb | round: 1 }} GB</div>
+      {% else %}
+        <div class="value value--large">—</div><div class="description">unavailable</div>
+      {% endif %}
+    </div>
 
-  <div class="flex flex--row flex--between flex--align-center">
-    <span class="value value--large">{{ status.label | upcase }}</span>
-    <span class="label">{{ level }}</span>
-  </div>
+    <div class="item outline p--small">
+      <div class="label 1bit:text--black">INTERNET</div>
+      {% if internet %}
+        <div class="value value--large">↓{{ internet.download_mbps | round: 0 }} ↑{{ internet.upload_mbps | round: 0 }}</div>
+        <div class="description">Mbps</div>
+      {% else %}
+        <div class="value value--large">—</div><div class="description">unavailable</div>
+      {% endif %}
+    </div>
 
-  <div class="divider"></div>
+    <div class="item outline p--small">
+      <div class="label 1bit:text--black">JOBS</div>
+      {% if jobs %}
+        <div class="value value--large">{{ jobs.ok_30d }} OK</div>
+        <div class="description">{{ jobs.recent_critical_failures.size }} critical</div>
+      {% else %}
+        <div class="value value--large">—</div><div class="description">unavailable</div>
+      {% endif %}
+    </div>
 
-  <div class="flex flex--row flex--between flex--align-center">
-    <span class="label 1bit:text--black">PI</span>
-    {% if pi %}<span class="value">{{ pi.temperature_c | round: 0 }}°C · {{ pi.ram_used_gb | round: 1 }}/{{ pi.ram_total_gb | round: 1 }} GB</span>{% else %}<span class="value">unavailable</span>{% endif %}
-  </div>
-  <div class="flex flex--row flex--between flex--align-center">
-    <span class="label 1bit:text--black">INTERNET</span>
-    {% if internet %}<span class="value">↓{{ internet.download_mbps | round: 0 }} ↑{{ internet.upload_mbps | round: 0 }} Mbps</span>{% else %}<span class="value">unavailable</span>{% endif %}
-  </div>
-  <div class="flex flex--row flex--between flex--align-center">
-    <span class="label 1bit:text--black">JOBS</span>
-    {% if jobs %}<span class="value">{{ jobs.ok_30d }} OK · {{ jobs.recent_critical_failures.size }} critical</span>{% else %}<span class="value">unavailable</span>{% endif %}
-  </div>
-  <div class="flex flex--row flex--between flex--align-center">
-    <span class="label 1bit:text--black">VOICE</span>
-    {% if voice %}<span class="value">{{ voice.status | upcase }} · {{ voice.success_rate_30d | round: 0 }}%</span>{% else %}<span class="value">unavailable</span>{% endif %}
+    <div class="item outline p--small">
+      <div class="label 1bit:text--black">VOICE</div>
+      {% if voice %}
+        <div class="value value--large">{{ voice.status | upcase }}</div>
+        <div class="description">{{ voice.success_rate_30d | round: 0 }}% success</div>
+      {% else %}
+        <div class="value value--large">—</div><div class="description">unavailable</div>
+      {% endif %}
+    </div>
   </div>
 
   {% if status.notices.size > 0 %}
     <div class="divider"></div>
-    {% for notice in status.notices limit: 2 %}<div class="label">{{ notice }}</div>{% endfor %}
+    <div class="layout layout--col gap--xsmall">
+      {% for notice in status.notices limit: 2 %}<div class="label 1bit:text--black">{{ notice }}</div>{% endfor %}
+    </div>
   {% endif %}
 
-  <div class="flex flex--row flex--between flex--align-center">
-    <span class="label">updated {{ generated_at | date: "%l:%M %p" }}</span>
-    <span class="label">kip.computer</span>
-  </div>
+  <div class="description">Updated {{ generated_at | date: "%l:%M %p" }} · kip.computer</div>
+</div>
+
+<div class="title_bar">
+  <span class="title">KIP DIAGNOSTICS</span>
+  <span class="instance">{{ status.label | upcase }}</span>
 </div>

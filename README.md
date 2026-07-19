@@ -22,7 +22,7 @@ The project includes no endpoint implementation. Fork it or connect it to a comp
 
 Each layout is presentation-only. It treats `unknown` as a first-class state; stale or missing data must never read as healthy.
 
-The default markup uses TRMNL Framework `flex` and `grid` primitives (not browser-side JavaScript). If you installed an earlier revision, replace the complete markup with the current [`recipe/markup.liquid`](recipe/markup.liquid); its previous row/space-distribution classes can leave an otherwise valid preview largely blank in the current editor.
+The default markup uses only TRMNL Framework components: a `title_bar`, a two-column `grid`, and four outlined `item` blocks (not browser-side JavaScript or custom CSS). If you installed an earlier revision, replace the complete markup with the current [`recipe/markup.liquid`](recipe/markup.liquid).
 
 ## Contract
 
