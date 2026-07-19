@@ -42,6 +42,7 @@ test('settings use a safe demo endpoint and configurable polling URL', async () 
 test('the default layout uses TRMNL title-bar and outlined metric components', async () => {
   const liquid = await readFile(new URL('../recipe/markup.liquid', import.meta.url), 'utf8');
   assert.match(liquid, /class="title_bar"/, 'default layout must use the Framework title bar');
-  assert.match(liquid, /class="grid grid--cols-2 gap--small"/, 'default layout must group metrics in a Framework grid');
-  assert.equal((liquid.match(/class="item outline p--small"/g) ?? []).length, 4, 'default layout must use four outlined metric items');
+  assert.match(liquid, /class="grid grid--cols-3 gap--small"/, 'default layout must group metrics in a Framework grid');
+  assert.equal((liquid.match(/class="item outline p--small"/g) ?? []).length, 9, 'default layout must use nine outlined metric items');
+  assert.match(liquid, /voice\.audio_minutes_30d/, 'default layout must show the published voice-usage metric');
 });
